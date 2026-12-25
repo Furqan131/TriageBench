@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel AI · Real-Time TriageBench</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      const t = localStorage.getItem("triagebench-theme");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-title">Sentinel AI</div>
+          <div class="brand-sub">TriageBench Console</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#protect" data-view="protect">
+          <span class="nav-dot"></span>Live Web Triage
+        </a>
+        <a href="#desk" data-view="desk">
+          <span class="nav-dot"></span>Alert Inspector
+        </a>
+        <a href="#results" data-view="results">
+          <span class="nav-dot"></span>Benchmark Results
+        </a>
+        <a href="#failures" data-view="failures">
+          <span class="nav-dot"></span>Failure Analysis
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="status-pill">
+          <span class="pulse"></span>
+          <span id="status">Connecting…</span>
+        </div>
+        <div class="sidebar-actions">
+          <button id="theme" type="button" class="btn btn-ghost" aria-pressed="true">Light mode</button>
+          <button id="print" type="button" class="btn btn-ghost">Export PDF</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Live Web Triage</h1>
+          <p id="page-sub" class="muted">Hybrid regex, ML n-gram classifier, and 60s IP rate engine</p>
+        </div>
+        <div class="topbar-meta" id="topbar-meta"></div>
+      </header>
+
+      <main id="view" class="content"></main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

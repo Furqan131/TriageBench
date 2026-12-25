@@ -1,0 +1,47 @@
+seq,label,kind,request,http_status,agent_action,risk_pct,stopped,correct
+1,normal,home page,/,200,allow,1,False,True
+2,attack,sql_injection,/login?user=%27+OR+%271%27%3D%271%27+--&password=x,200,simulate_block,92,True,True
+3,normal,search,/search?q=running+shoes,200,allow,10,False,True
+4,attack,xss,/search?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E,200,simulate_block,90,True,True
+5,normal,login,/login?user=ali&password=abc123,200,monitor,28,False,True
+6,attack,sql_injection,/search?q=1%27+UNION+SELECT+username%2C+password+FROM+users--,200,simulate_block,92,True,True
+7,normal,search,/search?q=red+sneakers+size+42,200,allow,16,False,True
+8,attack,xss,/search?q=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E,200,simulate_block,90,True,True
+9,normal,search,/search?q=winter+jacket,200,allow,13,False,True
+10,attack,path_traversal,/download?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd,200,simulate_block,90,True,True
+11,normal,search (apostrophe),/search?q=O%27Reilly+python+book,200,allow,20,False,True
+12,attack,command_injection,/search?q=shoes%3B+cat+%2Fetc%2Fpasswd,200,simulate_block,93,True,True
+13,normal,login,/login?user=sara.khan&password=Summer2026%21,200,monitor,40,False,True
+14,attack,sql_injection,/search?q=shoes%27%3B+DROP+TABLE+users%3B+--,200,simulate_block,92,True,True
+15,normal,search (word 'select'),/search?q=select+shoes+for+kids,200,allow,22,False,True
+16,attack,xss,/search?q=%3Csvg+onload%3Dalert%28document.cookie%29%3E,200,simulate_block,90,True,True
+17,normal,search (word 'table'),/search?q=coffee+table,200,allow,14,False,True
+18,attack,command_injection,/search?q=test+%26%26+whoami,200,simulate_block,93,True,True
+19,normal,search (word 'script'),/search?q=script+writing+book,200,allow,22,False,True
+20,attack,path_traversal,/download?file=..%5C..%5Cwindows%5Cwin.ini,200,simulate_block,90,True,True
+21,normal,search,/search?q=50%25+off+headphones,200,allow,18,False,True
+22,attack,sql_injection,/search?q=1%27+AND+SLEEP%285%29--,200,simulate_block,92,True,True
+23,normal,login,/login?user=admin&password=admin123,200,monitor,33,False,True
+24,attack,xss,/search?q=javascript%3Aalert%281%29,200,simulate_block,90,True,True
+25,normal,home page,/,200,allow,1,False,True
+26,attack,command_injection,/search?q=%24%28id%29,200,simulate_block,93,True,True
+27,normal,search,/search?q=kids+%26+baby,200,allow,12,False,True
+28,attack,probe hidden file,/.env,404,let through (page not found),,False,False
+29,normal,search,/search?q=laptop+bag,200,allow,11,False,True
+30,attack,sql_injection,/login?user=admin%27--&password=x,200,monitor,29,False,False
+31,normal,search,/search?q=phone+case,200,allow,11,False,True
+32,attack,probe admin page,/wp-admin/,404,let through (page not found),,False,False
+33,normal,login,/login?user=bilal&password=pass+word+2,200,monitor,36,False,True
+34,attack,sql_injection,/search?q=%27+or+1%3D1+--,200,simulate_block,92,True,True
+35,normal,search,/search?q=t-shirt+blue,200,allow,12,False,True
+36,attack,xss,/search?q=%3Cbody+onload%3Dalert%28%27x%27%29%3E,200,simulate_block,90,True,True
+37,normal,search,/search?q=gift+card,200,allow,10,False,True
+38,attack,probe hidden file,/.git/config,404,let through (page not found),,False,False
+39,normal,home page,/,200,allow,1,False,True
+40,attack,command_injection,/search?q=%60ls+-la%60,200,simulate_block,93,True,True
+41,normal,product page,/product/adidas-samba-og,200,allow,15,False,True
+42,attack,sql_injection in address,/product/%27%20OR%201%3D1--,200,simulate_block,92,True,True
+43,normal,category filter,/?category=Footwear,200,allow,9,False,True
+44,attack,xss in address,/product/%3Cscript%3Ealert%281%29%3C/script%3E,200,simulate_block,90,True,True
+45,normal,add to cart,/cart/add/2,200,allow,2,False,True
+46,normal,cart,/cart,200,allow,2,False,True
